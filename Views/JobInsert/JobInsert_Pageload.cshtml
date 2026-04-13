@@ -1,0 +1,63 @@
+﻿@model MVC_JobProject.Models.JobInsert
+@{
+    ViewBag.Title = "JobInsert_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Job Insert</h2>
+<div>
+    @using (Html.BeginForm("JobInsert_Click", "JobInsert", FormMethod.Post))
+    {
+        <label>Job Title</label>
+        <div>
+            @Html.TextBoxFor(m => m.jobtitle)
+            @Html.ValidationMessageFor(m => m.jobtitle)
+        </div>
+        <div>
+            <label>Job Description</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.jobdescription)
+            @Html.ValidationMessageFor(m => m.jobdescription)
+        </div>
+        <div>
+            <label>Salary</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.jobsalary)
+            @Html.ValidationMessageFor(m => m.jobsalary)
+        </div>
+        <div>
+            <label>Skill Needed</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.jobskillwanted)
+            @Html.ValidationMessageFor(m => m.jobskillwanted)
+        </div>
+        <div>
+            <label>Experience</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.jobexperience)
+            @Html.ValidationMessageFor(m => m.jobexperience)
+        </div>
+        <div>
+            <label>Job Location</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.joblocation)
+            @Html.ValidationMessageFor(m => m.joblocation)
+        </div>
+        <div>
+            <label>End Date</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.jobenddate, new { @type = "date" })
+            @Html.ValidationMessageFor(m => m.jobenddate)
+        </div>
+        <div>
+            <input type="submit" value="Login" />
+            @Html.DisplayFor(m => m.message)
+        </div>
+    }
+</div>

@@ -1,0 +1,31 @@
+﻿@model MVC_JobProject.Models.JobApplication
+@{
+    ViewBag.Title = "JobApplication_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Job Application</h2>
+<div>
+    @using (Html.BeginForm("JobApplication_Click", "JobApplication", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <input type="hidden" name="jobId" value="@Request["jobId"]" />
+        <label>Upload Resume</label>
+        <div>
+            <input type="file" name="file" />
+        </div>
+
+        <div>
+            <label>Date</label>
+        </div>
+
+        <div>
+            @Html.TextBoxFor(m => m.date, new { @Value = DateTime.Now.ToString("yyyy-MM-dd"), @readonly = "readonly" })
+        </div>
+
+        <div>
+            <input type="submit" value="Apply" />
+            @Html.DisplayFor(m => m.message)
+        </div>
+    }
+</div>
+

@@ -1,0 +1,30 @@
+﻿@{
+    ViewBag.Title = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 style="text-align:center;">Job Portal</h1>
+
+<div style="text-align:center; margin-top:50px;">
+
+    <h3>Welcome to Job Portal</h3>
+
+    <br />
+
+    <a href="@Url.Action("Login_Pageload","Login")">
+        <button style="padding:10px 20px;">Login</button>
+    </a>
+
+    <br /><br />
+
+    <a href="@Url.Action("UserInsert_Pageload","UserInsert")">
+        <button style="padding:10px 20px;">Register as User</button>
+    </a>
+
+    <br /><br />
+
+    <a href="@Url.Action("Company_Pageload","Company")">
+        <button style="padding:10px 20px;">Register as Company</button>
+    </a>
+
+</div>
